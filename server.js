@@ -84,7 +84,7 @@ footer {
 <div class="container">
   <nav>
     <div class="logo">◆ DevOps<span>Flow</span></div>
-    <div class="online">● SYSTEM ONLINE</div>
+    <div class="online">● SYSTEM ONLINE 111</div>
   </nav>
 
   <section class="hero">
