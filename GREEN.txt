@@ -154,3 +154,9 @@ http.createServer((req, res) => {
 }).listen(PORT, "0.0.0.0", () => {
   console.log("DevOps App v" + VERSION + " running on port " + PORT);
 });
+
+
+git status
+git add .
+git commit -m "demo"
+git push origin main
