@@ -33,7 +33,7 @@ PORT=""
 OLDPORT=""
 SWITCH_STARTED=0
 
-echo "========== DETECT ACTIVE ENVIRONMENT =========="
+echo "----------- DETECT ACTIVE ENVIRONMENT -----------"
 
 CURRENT=$(docker exec "$PROXY" cat "$CONFIG")
 
@@ -56,7 +56,7 @@ echo "ACTIVE: $ACTIVE"
 echo "DEPLOY TARGET: $TARGET"
 
 rollback() {
-    echo "========== DEPLOYMENT FAILED =========="
+    echo "----------- DEPLOYMENT FAILED -----------"
 
     if [ "$SWITCH_STARTED" -eq 1 ]; then
         echo "Attempting rollback to $ACTIVE..."
@@ -76,11 +76,11 @@ rollback() {
 
 trap rollback ERR
 
-echo "========== BUILD DOCKER IMAGE =========="
+echo "----------- BUILD DOCKER IMAGE -----------"
 
 tar --exclude=.git -cf - . | docker build -t "$IMAGE" -
 
-echo "========== DEPLOY STANDBY =========="
+echo "----------- DEPLOY STANDBY -----------"
 
 docker rm -f "devops-$TARGET" 2>/dev/null || true
 
@@ -92,7 +92,7 @@ docker run -d \
     -p "127.0.0.1:$PORT:3000" \
     "$IMAGE"
 
-echo "========== HEALTH CHECK =========="
+echo "----------- HEALTH CHECK -----------"
 
 HEALTHY=0
 
@@ -114,7 +114,7 @@ if [ "$HEALTHY" -ne 1 ]; then
     exit 1
 fi
 
-echo "========== SWITCH TRAFFIC =========="
+echo "----------- SWITCH TRAFFIC -----------"
 
 SWITCH_STARTED=1
 
@@ -125,14 +125,14 @@ docker exec "$PROXY" sed -i \
 docker exec "$PROXY" nginx -t
 docker exec "$PROXY" nginx -s reload
 
-echo "========== VERIFY NEW ENVIRONMENT =========="
+echo "----------- VERIFY NEW ENVIRONMENT -----------"
 
 docker exec "$PROXY" wget -q -O /dev/null \
     http://127.0.0.1:3005/health
 
 trap - ERR
 
-echo "========== DEPLOYMENT SUCCESS =========="
+echo "----------- DEPLOYMENT SUCCESS -----------"
 echo "Traffic switched: $ACTIVE -> $TARGET"
 echo "Previous environment retained for rollback"
 '''

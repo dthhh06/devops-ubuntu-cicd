@@ -116,7 +116,7 @@ footer {
   </section>
 
   <section class="banner">
-    <h2>🚀 CI/CD PIPELINE COMPLETED</h2>
+    <h2> CI/CD PIPELINE COMPLETED</h2>
     <p>Source Code → GitHub → Jenkins → Docker → Ubuntu Server</p>
   </section>
 
